@@ -2,12 +2,12 @@
   "name": "Shreyans Chowdry",
   "firstName": "Shreyans",
   "lastName": "Chowdry",
-  "role": "Systems & ML engineer in training",
-  "tagline": "I build the parts of software most people never see: storage engines, job queues, retrieval pipelines and solvers.",
+  "role": "Computer science student at VIT Vellore",
+  "tagline": "I build distributed systems and ML infrastructure, then test how they behave under load and failure. Seeking a software engineering internship.",
   "location": "Vellore, India",
   "timezone": "Asia/Kolkata",
   "email": "chowdryshreyans20@gmail.com",
-  "phone": "+91-7338923586",
+  "phone": "",
   "links": {
     "github": "https://github.com/shreyans-chowdry",
     "linkedin": "https://www.linkedin.com/in/shreyans-chowdry",
@@ -96,55 +96,16 @@
       "era": "Next",
       "when": "2026 - 27",
       "title": "Consensus, inference, streaming",
-      "text": "RaftKV, TinyInfer and StreamGuard are on the bench."
+      "text": "Testing fault recovery in RaftKV, measuring inference on a T4 and building transaction replay for StreamGuard."
     }
   ],
   "projects": [
-    {
-      "slug": "chronodb",
-      "name": "ChronoDB",
-      "kind": "Version-Controlled Database Engine",
-      "category": "Database internals",
-      "status": "shipped",
-      "year": "2026",
-      "cover": "dag",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Next.js",
-        "TypeScript"
-      ],
-      "repo": "https://github.com/shreyans-chowdry/chronodb",
-      "live": null,
-      "summary": "A relational database engine with Git semantics: commit, branch, merge and time-travel your data.",
-      "metrics": [
-        {
-          "value": "126",
-          "label": "unit tests"
-        },
-        {
-          "value": "5",
-          "label": "branches, 2,000+ versioned rows"
-        },
-        {
-          "value": "4 KB",
-          "label": "pages, LRU buffer pool"
-        }
-      ],
-      "resume": {
-        "include": true,
-        "bullets": [
-          "Built a **Git-style relational database engine from scratch** with immutable commits, copy-on-write branching, time-travel queries and **conflict-aware three-way merge** over a commit DAG.",
-          "Wrote the storage layer (**LRU buffer pool**, **B+ Tree** indexes, **WAL with ARIES-style redo recovery**, mark-and-sweep GC), backed by **126 unit tests** and benchmarked against **SQLite**."
-        ]
-      }
-    },
     {
       "slug": "raftkv",
       "name": "RaftKV",
       "kind": "Fault-Tolerant Key-Value Store",
       "category": "Consensus / Go",
-      "status": "planned",
+      "status": "shipped",
       "year": "2026",
       "cover": "raft",
       "stack": [
@@ -157,20 +118,61 @@
       "summary": "Leader election, log replication and snapshots, checked for linearizability under network partitions.",
       "metrics": [
         {
-          "value": "8,000",
-          "label": "target ops/s on a 5-node cluster"
+          "value": "12,138",
+          "label": "ops/s on one VM, 64 clients"
+        },
+        {
+          "value": "11.3 ms",
+          "label": "p99 client latency"
         },
         {
           "value": "500",
-          "label": "target fault-injection runs checked"
+          "label": "seeded fault runs checked"
         }
       ],
       "resume": {
         "include": true,
-        "targets": true,
         "bullets": [
-          "Implemented the **Raft consensus protocol from scratch in Go** (leader election, log replication, persistence, snapshot compaction) behind a gRPC key-value API with **linearizable** reads and writes.",
-          "Built a **chaos harness** that injects network partitions, node crashes and message loss; verified **500** randomized fault-injection runs with the **Porcupine linearizability checker** and sustained **8,000 ops/s** at **p99 commit latency under 15 ms** on a 5-node cluster."
+          "Implemented leader election, log replication, snapshots and client request deduplication for a distributed key-value store. Checked 996,744 operations for linearizability in 500 seeded fault runs with Porcupine.",
+          "Raised median throughput from 946 to 12,138 operations/s with batching, group commit and optimized reads. Five processes on one VM served 64 clients at 11.3 ms p99 latency."
+        ]
+      }
+    },
+    {
+      "slug": "tinyinfer",
+      "name": "TinyInfer",
+      "kind": "LLM Inference Engine",
+      "category": "ML systems",
+      "status": "shipped",
+      "year": "2026",
+      "cover": "tensor",
+      "stack": [
+        "Python",
+        "PyTorch",
+        "FastAPI"
+      ],
+      "repo": "https://github.com/shreyans-chowdry/tinyinfer",
+      "live": null,
+      "summary": "KV cache, paged attention, continuous batching and int8 quantisation, benchmarked against Hugging Face.",
+      "metrics": [
+        {
+          "value": "455",
+          "label": "tokens/s on a T4 at concurrency 16"
+        },
+        {
+          "value": "2.05x",
+          "label": "throughput vs HF static batching"
+        },
+        {
+          "value": "990 ms",
+          "label": "p99 time to first token"
+        }
+      ],
+      "resume": {
+        "include": true,
+        "bullets": [
+          "Built a TinyLlama inference server with paged KV caching, continuous batching and token streaming. At 16 concurrent requests on a Tesla T4, it generated 455 tokens/s versus 222 for Hugging Face static batching.",
+          "Reduced weight storage by 47% by quantizing all linear layers to INT8. The INT8 model generated 176 tokens/s at 16 concurrent requests, exposing a throughput trade-off."
         ]
       }
     },
@@ -191,95 +193,128 @@
       "summary": "A compiler for a C subset whose register allocator learns which paths are hot from a profiling run, then spends registers where they save the most cycles.",
       "metrics": [
         {
-          "value": "-20.4%",
-          "label": "cycles vs linear scan (geomean)"
+          "value": "17",
+          "label": "benchmark programs"
         },
         {
-          "value": "-80%",
-          "label": "spill memory traffic vs linear scan"
-        },
-        {
-          "value": "50/50",
-          "label": "benchmark runs verified against the interpreter"
+          "value": "21.8%",
+          "label": "fewer simulated cycles at four registers vs linear scan"
         }
       ],
       "resume": {
         "include": true,
         "bullets": [
-          "Built, in a team of 5, a full compiler for a C subset: DFA lexer, **LL(1) recursive-descent parser**, semantic analysis, **pruned SSA**, an SCCP/GVN/DCE optimiser and a cycle-counting RISC simulator; I owned the lexer, parser, AST and IR generation.",
-          "Its **profile-guided register allocator** (per-value MDPs solved by policy iteration, sealed-bid auctions on the chordal interference graph) cut cycles by **20.4%** and spill memory traffic by **80%** vs linear scan across 50 benchmark runs; written up as an **IEEE-format paper**."
+          "Built the lexer, parser, abstract syntax tree and intermediate code generator for a MiniC compiler in a five-person team. Developed the web interface for inspecting each compiler stage.",
+          "Computed block frequencies and transition matrices for register allocation. With four registers, the team’s allocator used 21.8% fewer simulated cycles than linear scan by geometric mean across 17 programs."
         ]
       }
     },
     {
-      "slug": "tinyinfer",
-      "name": "TinyInfer",
-      "kind": "LLM Inference Engine",
-      "category": "ML systems",
-      "status": "planned",
+      "slug": "tailroom",
+      "name": "Tailroom",
+      "kind": "Portfolio Risk Lab",
+      "category": "Financial data science",
+      "status": "shipped",
       "year": "2026",
-      "cover": "tensor",
+      "cover": "graph",
       "stack": [
         "Python",
-        "PyTorch",
-        "FastAPI"
+        "NumPy",
+        "JavaScript"
       ],
-      "repo": "https://github.com/shreyans-chowdry/tinyinfer",
+      "repo": "https://github.com/shreyans-chowdry/tailroom",
       "live": null,
-      "summary": "KV cache, paged attention, continuous batching and int8 quantisation, benchmarked against Hugging Face.",
+      "summary": "Compare forecast losses with market stress across ten US industries. Inspect breach clusters and trace a bad day to the sectors behind it.",
+      "resume": {
+        "include": false,
+        "bullets": [
+          "Backtested three one-day risk models on 9,067 trading days across ten US industries. Built an interactive report to trace portfolio losses to individual sectors during market shocks.",
+          "Reduced 99% quantile loss by 19.5% versus historical simulation on an equal-weight portfolio. Used a paired block bootstrap to quantify uncertainty and found clustering among the 80 breaches."
+        ]
+      },
       "metrics": [
         {
-          "value": "3.2x",
-          "label": "target throughput vs Hugging Face generate()"
+          "value": "9,067",
+          "label": "trading days"
         },
         {
-          "value": "-47%",
-          "label": "target GPU memory with int8 weights"
+          "value": "19.5%",
+          "label": "lower quantile loss vs historical simulation"
+        }
+      ]
+    },
+    {
+      "slug": "chronodb",
+      "name": "ChronoDB",
+      "kind": "Version-Controlled Database Engine",
+      "category": "Database internals",
+      "status": "shipped",
+      "year": "2026",
+      "cover": "dag",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "TypeScript"
+      ],
+      "repo": "https://github.com/shreyans-chowdry/chronodb",
+      "live": null,
+      "summary": "A relational database engine with Git semantics: commit, branch, merge and time-travel your data.",
+      "metrics": [
+        {
+          "value": "167",
+          "label": "engine and API tests passed"
+        },
+        {
+          "value": "5",
+          "label": "branches, 2,000+ versioned rows"
+        },
+        {
+          "value": "4 KB",
+          "label": "pages, LRU buffer pool"
         }
       ],
       "resume": {
-        "include": true,
-        "targets": true,
+        "include": false,
         "bullets": [
-          "Built a transformer inference server with a **KV cache**, **paged attention** and **continuous batching**, streaming tokens from **TinyLlama-1.1B** on a single T4 GPU.",
-          "Added **int8 weight quantisation** cutting GPU memory by **47%**; reached **3.2x** the throughput of a Hugging Face generate() baseline at 16 concurrent requests, with **p99 time-to-first-token of 210 ms**."
+          "Built a **Git-style relational database engine from scratch** with immutable commits, copy-on-write branching, time-travel queries and **conflict-aware three-way merge** over a commit DAG.",
+          "Wrote the storage layer (**LRU buffer pool**, **B+ Tree** indexes, **WAL with ARIES-style redo recovery**, mark-and-sweep GC), backed by **167 engine and API tests** and benchmarked against **SQLite**."
         ]
       }
     },
     {
       "slug": "streamguard",
       "name": "StreamGuard",
-      "kind": "Real-Time Fraud Detection",
+      "kind": "Fraud Detection and Replay",
       "category": "MLOps / streaming",
-      "status": "planned",
+      "status": "building",
       "year": "2027",
       "cover": "stream",
       "stack": [
-        "Kafka",
-        "Redis",
+        "Python",
         "LightGBM",
         "ONNX",
-        "MLflow"
+        "MLflow",
+        "Kafka"
       ],
       "repo": "https://github.com/shreyans-chowdry/streamguard",
       "live": null,
-      "summary": "Streaming features, low-latency model serving, drift monitoring and shadow deploys.",
+      "summary": "Trained and exported a fraud classifier, then added paced transaction replay. Live feature storage, scoring and drift monitoring are in progress.",
       "metrics": [
         {
-          "value": "14 ms",
-          "label": "target p99 scoring latency"
+          "value": "0.752",
+          "label": "held-out PR-AUC"
         },
         {
-          "value": "0.84",
-          "label": "target PR-AUC"
+          "value": "39/52",
+          "label": "frauds identified in the test period"
         }
       ],
       "resume": {
-        "include": true,
-        "targets": true,
+        "include": false,
         "bullets": [
-          "Streamed transactions through **Kafka** into a **Redis feature store** and scored them with a **LightGBM** model on **ONNX Runtime** at **2,000 events/s** with **14 ms p99 latency**.",
-          "Versioned models in **MLflow** with shadow deployments and **PSI-based drift alerts**; reached **0.84 PR-AUC** on the Kaggle credit-card fraud dataset (0.17% positive class)."
+          "Compared fraud classifiers on a chronological holdout of 42,721 transactions. LightGBM identified 39 of 52 frauds with 10 false alarms and improved PR-AUC from 0.660 for logistic regression to 0.752.",
+          "Checked ONNX predictions against the training model on 10,000 rows with zero decision changes. Built a paced replay tool that excludes fraud labels and reports delivery failures."
         ]
       }
     },
@@ -302,23 +337,19 @@
       "summary": "A job queue built on Redis primitives that survives crashed workers and flaky jobs.",
       "metrics": [
         {
-          "value": "99.2%",
-          "label": "jobs completed with 30% injected failures"
+          "value": "496/500",
+          "label": "completed in August test"
         },
         {
-          "value": "410/s",
-          "label": "ingest throughput"
-        },
-        {
-          "value": "0",
-          "label": "jobs lost to dead workers"
+          "value": "345/500",
+          "label": "completed by September cutoff"
         }
       ],
       "resume": {
-        "include": true,
+        "include": false,
         "bullets": [
           "Designed a distributed job queue on **Redis sorted sets, hashes and Pub/Sub** with priority scheduling, delayed execution and PostgreSQL as the durable source of truth.",
-          "Added heartbeats, a **reaper that re-queues jobs from crashed workers**, backoff retries and a dead-letter queue; in a 500-job load test with **30% injected failures**, **99.2%** completed at **410 jobs/s** ingest."
+          "Implemented worker heartbeats, retries and a dead-letter queue. The September load test had 153 unfinished jobs at the reporting cutoff."
         ]
       }
     },

@@ -1,18 +1,8 @@
-# shreyans-portfolio
+# Portfolio and résumé
 
-My portfolio site and résumé, generated from one file: `content/profile.json`.
+The website reads `content/profile.json`. The checked-in application PDF is a one-page export with direct project links. The LaTeX builder provides an alternate layout and overwrites both PDF copies when run. Check the rendered page before committing.
 
-- **Site:** Vite + TypeScript, GSAP (ScrollTrigger), Lenis smooth scroll, a canvas particle field, self-hosted variable fonts. The page is pre-rendered at build time, so it's complete without JavaScript; scripts only add motion.
-- **Résumé:** `resume/build_resume.py` writes LaTeX from the same JSON and compiles a one-page PDF to `public/resume.pdf`.
-
-## Adding a project when it ships
-
-1. In `content/profile.json`, fill in the project's `metrics`, `resume.bullets`, `repo` (and `live` if deployed).
-2. Change its `status` from `"planned"` to `"shipped"`.
-3. `npm run resume` to rebuild the PDF (the script fails if it spills past one page; set `resume.include` to `false` on a weaker project to make room).
-4. `npm run build`, commit, push. Vercel redeploys.
-
-The project moves from "On the bench" to "Things I've built" and onto the résumé in the same step.
+Only projects marked shipped with resume.include enabled and no target flag can appear in the LaTeX export. Update measured results and link the evidence in each project README. Keep phone numbers out of public exports.
 
 ## Commands
 

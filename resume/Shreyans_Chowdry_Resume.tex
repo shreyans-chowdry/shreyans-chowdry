@@ -38,7 +38,7 @@
 \begin{document}
 \begin{center}
 \textbf{\Huge \scshape Shreyans Chowdry} \\ \vspace{3pt}
-\small \href{tel:+917338923586}{+91-7338923586} \,$|$\, \lnk{mailto:chowdryshreyans20@gmail.com}{chowdryshreyans20@gmail.com} \,$|$\, \lnk{https://shreyans-chowdry-portfolio.vercel.app}{shreyans-chowdry-portfolio.vercel.app} \\[1pt]
+\small \lnk{mailto:chowdryshreyans20@gmail.com}{chowdryshreyans20@gmail.com} \,$|$\, \lnk{https://shreyanschowdry.tech}{shreyanschowdry.tech} \\[1pt]
 \lnk{https://github.com/shreyans-chowdry}{github.com/shreyans-chowdry} \,$|$\, \lnk{https://www.linkedin.com/in/shreyans-chowdry}{linkedin.com/in/shreyans-chowdry}
 \end{center}
 \section{Education}
@@ -55,38 +55,20 @@
 \resumeSubHeadingListEnd
 \section{Projects}
 \resumeSubHeadingListStart
-\resumeProjectHeading{\textbf{ChronoDB} \,$|$\, \emph{Version-Controlled Database Engine $\cdot$ Python, FastAPI, Next.js, TypeScript}}{\lnk{https://github.com/shreyans-chowdry/chronodb}{GitHub}}
-\resumeItemListStart
-\resumeItem{Built a \textbf{Git-style relational database engine from scratch} with immutable commits, copy-on-write branching, time-travel queries and \textbf{conflict-aware three-way merge} over a commit DAG.}
-\resumeItem{Wrote the storage layer (\textbf{LRU buffer pool}, \textbf{B+ Tree} indexes, \textbf{WAL with ARIES-style redo recovery}, mark-and-sweep GC), backed by \textbf{126 unit tests} and benchmarked against \textbf{SQLite}.}
-\resumeItemListEnd
-% TARGET NUMBERS: RaftKV is not built yet. Replace with measured results before sending.
 \resumeProjectHeading{\textbf{RaftKV} \,$|$\, \emph{Fault-Tolerant Key-Value Store $\cdot$ Go, gRPC, Protocol Buffers}}{\lnk{https://github.com/shreyans-chowdry/raftkv}{GitHub}}
 \resumeItemListStart
-\resumeItem{Implemented the \textbf{Raft consensus protocol from scratch in Go} (leader election, log replication, persistence, snapshot compaction) behind a gRPC key-value API with \textbf{linearizable} reads and writes.}
-\resumeItem{Built a \textbf{chaos harness} that injects network partitions, node crashes and message loss; verified \textbf{500} randomized fault-injection runs with the \textbf{Porcupine linearizability checker} and sustained \textbf{8,000 ops/s} at \textbf{p99 commit latency under 15 ms} on a 5-node cluster.}
+\resumeItem{Implemented leader election, log replication, snapshots and client request deduplication for a distributed key-value store. Checked 996,744 operations for linearizability in 500 seeded fault runs with Porcupine.}
+\resumeItem{Raised median throughput from 946 to 12,138 operations/s with batching, group commit and optimized reads. Five processes on one VM served 64 clients at 11.3 ms p99 latency.}
+\resumeItemListEnd
+\resumeProjectHeading{\textbf{TinyInfer} \,$|$\, \emph{LLM Inference Engine $\cdot$ Python, PyTorch, FastAPI}}{\lnk{https://github.com/shreyans-chowdry/tinyinfer}{GitHub}}
+\resumeItemListStart
+\resumeItem{Built a TinyLlama inference server with paged KV caching, continuous batching and token streaming. At 16 concurrent requests on a Tesla T4, it generated 455 tokens/s versus 222 for Hugging Face static batching.}
+\resumeItem{Reduced weight storage by 47\% by quantizing all linear layers to INT8. The INT8 model generated 176 tokens/s at 16 concurrent requests, exposing a throughput trade-off.}
 \resumeItemListEnd
 \resumeProjectHeading{\textbf{PGARA} \,$|$\, \emph{Profile-Guided Optimising Compiler (team of 5) $\cdot$ Python, JavaScript}}{\lnk{https://github.com/shreyans-chowdry/pgara}{GitHub}}
 \resumeItemListStart
-\resumeItem{Built, in a team of 5, a full compiler for a C subset: DFA lexer, \textbf{LL(1) recursive-descent parser}, semantic analysis, \textbf{pruned SSA}, an SCCP/GVN/DCE optimiser and a cycle-counting RISC simulator; I owned the lexer, parser, AST and IR generation.}
-\resumeItem{Its \textbf{profile-guided register allocator} (per-value MDPs solved by policy iteration, sealed-bid auctions on the chordal interference graph) cut cycles by \textbf{20.4\%} and spill memory traffic by \textbf{80\%} vs linear scan across 50 benchmark runs; written up as an \textbf{IEEE-format paper}.}
-\resumeItemListEnd
-% TARGET NUMBERS: TinyInfer is not built yet. Replace with measured results before sending.
-\resumeProjectHeading{\textbf{TinyInfer} \,$|$\, \emph{LLM Inference Engine $\cdot$ Python, PyTorch, FastAPI}}{\lnk{https://github.com/shreyans-chowdry/tinyinfer}{GitHub}}
-\resumeItemListStart
-\resumeItem{Built a transformer inference server with a \textbf{KV cache}, \textbf{paged attention} and \textbf{continuous batching}, streaming tokens from \textbf{TinyLlama-1.1B} on a single T4 GPU.}
-\resumeItem{Added \textbf{int8 weight quantisation} cutting GPU memory by \textbf{47\%}; reached \textbf{3.2x} the throughput of a Hugging Face generate() baseline at 16 concurrent requests, with \textbf{p99 time-to-first-token of 210 ms}.}
-\resumeItemListEnd
-% TARGET NUMBERS: StreamGuard is not built yet. Replace with measured results before sending.
-\resumeProjectHeading{\textbf{StreamGuard} \,$|$\, \emph{Real-Time Fraud Detection $\cdot$ Kafka, Redis, LightGBM, ONNX, MLflow}}{\lnk{https://github.com/shreyans-chowdry/streamguard}{GitHub}}
-\resumeItemListStart
-\resumeItem{Streamed transactions through \textbf{Kafka} into a \textbf{Redis feature store} and scored them with a \textbf{LightGBM} model on \textbf{ONNX Runtime} at \textbf{2,000 events/s} with \textbf{14 ms p99 latency}.}
-\resumeItem{Versioned models in \textbf{MLflow} with shadow deployments and \textbf{PSI-based drift alerts}; reached \textbf{0.84 PR-AUC} on the Kaggle credit-card fraud dataset (0.17\% positive class).}
-\resumeItemListEnd
-\resumeProjectHeading{\textbf{QueueForge} \,$|$\, \emph{Distributed Background Job System $\cdot$ Python, Redis, PostgreSQL, Docker}}{\lnk{https://github.com/shreyans-chowdry/queueforge}{GitHub}}
-\resumeItemListStart
-\resumeItem{Designed a distributed job queue on \textbf{Redis sorted sets, hashes and Pub/Sub} with priority scheduling, delayed execution and PostgreSQL as the durable source of truth.}
-\resumeItem{Added heartbeats, a \textbf{reaper that re-queues jobs from crashed workers}, backoff retries and a dead-letter queue; in a 500-job load test with \textbf{30\% injected failures}, \textbf{99.2\%} completed at \textbf{410 jobs/s} ingest.}
+\resumeItem{Built the lexer, parser, abstract syntax tree and intermediate code generator for a MiniC compiler in a five-person team. Developed the web interface for inspecting each compiler stage.}
+\resumeItem{Computed block frequencies and transition matrices for register allocation. With four registers, the team’s allocator used 21.8\% fewer simulated cycles than linear scan by geometric mean across 17 programs.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \section{Technical Skills}

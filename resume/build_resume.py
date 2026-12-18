@@ -6,9 +6,7 @@ portfolio site reads, so the two never drift apart.
 A project appears on the resume when resume.include is true and it has
 bullets, in the order the projects are listed in the JSON.
 
-Projects not built yet carry "targets": true. Their numbers are goals, and
-the .tex marks them with a comment. Replace them with measured results
-(and drop "targets") as each project ships.
+Only shipped projects without target metrics are eligible.
 
 Output: resume/Shreyans_Chowdry_Resume.pdf and public/resume.pdf
 """
@@ -55,7 +53,7 @@ def strip_scheme(url: str) -> str:
 
 
 def on_resume(p):
-    return bool(p["resume"]["include"] and p["resume"]["bullets"])
+    return bool(p["status"] == "shipped" and not p["resume"].get("targets") and p["resume"]["include"] and p["resume"]["bullets"])
 
 
 PREAMBLE = r"""\documentclass[a4paper,11pt]{article}
@@ -102,11 +100,9 @@ def build_tex() -> str:
     L = [PREAMBLE % {"name": d["name"]}, r"\begin{document}"]
 
     # Heading
-    tel = d["phone"].replace("-", "")
     L += [r"\begin{center}",
           r"\textbf{\Huge \scshape " + esc(d["name"]) + r"} \\ \vspace{3pt}",
-          r"\small \href{tel:" + tel + "}{" + esc(d["phone"]) + r"} \,$|$\, "
-          + link("mailto:" + d["email"], d["email"]) + r" \,$|$\, "
+          r"\small " + link("mailto:" + d["email"], d["email"]) + r" \,$|$\, "
           + link(d["links"]["portfolio"], strip_scheme(d["links"]["portfolio"])) + r" \\[1pt]",
           link(d["links"]["github"], strip_scheme(d["links"]["github"])) + r" \,$|$\, "
           + link(d["links"]["linkedin"], strip_scheme(d["links"]["linkedin"])),

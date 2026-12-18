@@ -133,7 +133,7 @@ export function renderPage(d: Profile): string {
       <dl class="hero-meta">
         <div><dt>Based in</dt><dd>${esc(d.location)}, <span class="clock" data-tz="${esc(d.timezone)}">--:--</span> IST</dd></div>
         <div><dt>Studying</dt><dd>B.Tech CSE (Data Science), VIT, ${esc(edu.dates.split('--').pop()!.trim())}</dd></div>
-        ${next ? `<div><dt>Building next</dt><dd>${esc(next.name)}, ${esc(next.kind.toLowerCase())}</dd></div>` : ''}
+        ${next ? `<div><dt>In progress</dt><dd>${esc(next.name)}, ${esc(next.kind.toLowerCase())}</dd></div>` : ''}
       </dl>
       <p class="readout" aria-hidden="true"></p>
     </div>
@@ -155,7 +155,7 @@ export function renderPage(d: Profile): string {
   <section class="lab" id="lab" aria-labelledby="lab-title">
     <div class="section-head">
       <h2 class="kinetic" id="lab-title" aria-label="On the bench"><span aria-hidden="true">${chars('On the bench')}</span></h2>
-      <p>What I'm building next. Each one moves up to the list above, and onto my résumé, once it ships with numbers.</p>
+      <p>Current work and the results measured so far.</p>
     </div>
     <ul class="lab-list">${lab.map(labCard).join('')}</ul>
   </section>
