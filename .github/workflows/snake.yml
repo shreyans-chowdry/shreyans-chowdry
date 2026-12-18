@@ -1,13 +1,9 @@
 name: Contribution snake
 
-# Redraws the snake that eats your contribution graph.
-# Runs daily, on every push to main, and can be run by hand from the Actions tab.
+# The profile no longer embeds the snake. Keep manual generation available
+# without daily or main-push commits to the asset-only output branch.
 on:
-  schedule:
-    - cron: "0 0 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -24,6 +20,10 @@ jobs:
           outputs: |
             dist/snake-dark.svg?palette=github-dark&color_snake=#FF8121&color_dots=#161B22,#4A2A12,#8A4210,#C95D0C,#FF8121
             dist/snake-light.svg?color_snake=#E8670A&color_dots=#EBEDF0,#FFD7B0,#FFAE66,#F58A2E,#E8670A
+
+      - name: Exclude generated assets from Vercel builds
+        run: |
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > dist/vercel.json
 
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v4
