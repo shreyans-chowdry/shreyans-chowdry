@@ -179,7 +179,7 @@
     {
       "slug": "pgara",
       "name": "PGARA",
-      "kind": "Profile-Guided Optimising Compiler (team of 5)",
+      "kind": "Profile-Guided Optimising Compiler",
       "category": "Compilers",
       "status": "shipped",
       "year": "2026",
@@ -204,7 +204,7 @@
       "resume": {
         "include": true,
         "bullets": [
-          "Built the lexer, parser, abstract syntax tree and intermediate code generator for a MiniC compiler in a five-person team. Developed the web interface for inspecting each compiler stage.",
+          "Built the lexer, parser, abstract syntax tree and intermediate code generator for a MiniC compiler. Developed the web interface for inspecting each compiler stage.",
           "Computed block frequencies and transition matrices for register allocation. With four registers, the team’s allocator used 21.8% fewer simulated cycles than linear scan by geometric mean across 17 programs."
         ]
       }

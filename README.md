@@ -16,7 +16,7 @@ I implemented continuous batching and paged KV caching for TinyLlama. At 16 conc
 
 ### [PGARA](https://github.com/shreyans-chowdry/pgara) · Compilers
 
-On a five-person team, I built the MiniC frontend, generated intermediate code and developed the web interface. I also worked on block frequencies and transition matrices for profile-guided register allocation. [Experiment design](https://github.com/shreyans-chowdry/pgara/tree/main/results)
+I built the MiniC frontend, generated intermediate code and developed the web interface. I also worked on block frequencies and transition matrices for profile-guided register allocation. [Experiment design](https://github.com/shreyans-chowdry/pgara/tree/main/results)
 
 ### [Tailroom](https://github.com/shreyans-chowdry/tailroom) · Financial data science
 
