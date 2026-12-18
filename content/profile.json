@@ -226,7 +226,7 @@
       "live": null,
       "summary": "Compare forecast losses with market stress across ten US industries. Inspect breach clusters and trace a bad day to the sectors behind it.",
       "resume": {
-        "include": false,
+        "include": true,
         "bullets": [
           "Backtested three one-day risk models on 9,067 trading days across ten US industries. Built an interactive report to trace portfolio losses to individual sectors during market shocks.",
           "Reduced 99% quantile loss by 19.5% versus historical simulation on an equal-weight portfolio. Used a paired block bootstrap to quantify uncertainty and found clustering among the 80 breaches."
@@ -275,7 +275,7 @@
         }
       ],
       "resume": {
-        "include": false,
+        "include": true,
         "bullets": [
           "Built a **Git-style relational database engine from scratch** with immutable commits, copy-on-write branching, time-travel queries and **conflict-aware three-way merge** over a commit DAG.",
           "Wrote the storage layer (**LRU buffer pool**, **B+ Tree** indexes, **WAL with ARIES-style redo recovery**, mark-and-sweep GC), backed by **167 engine and API tests** and benchmarked against **SQLite**."

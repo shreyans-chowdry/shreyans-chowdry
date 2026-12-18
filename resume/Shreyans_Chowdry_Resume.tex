@@ -50,31 +50,41 @@
 \resumeSubHeadingListStart
 \resumeSubheading{Campus Partner}{Aug 2025 -- Nov 2025}{Perplexity}{VIT Vellore}
 \resumeItemListStart
-\resumeItem{Led on-campus adoption of Perplexity through student sign-up and referral drives, product demos and peer outreach across the VIT community.}
+\resumeItem{Demonstrated AI-assisted search and research workflows to students at VIT Vellore and organised campus sign-up and referral drives.}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \section{Projects}
 \resumeSubHeadingListStart
 \resumeProjectHeading{\textbf{RaftKV} \,$|$\, \emph{Fault-Tolerant Key-Value Store $\cdot$ Go, gRPC, Protocol Buffers}}{\lnk{https://github.com/shreyans-chowdry/raftkv}{GitHub}}
 \resumeItemListStart
-\resumeItem{Implemented leader election, log replication, snapshots and client request deduplication for a distributed key-value store. Checked 996,744 operations for linearizability in 500 seeded fault runs with Porcupine.}
-\resumeItem{Raised median throughput from 946 to 12,138 operations/s with batching, group commit and optimized reads. Five processes on one VM served 64 clients at 11.3 ms p99 latency.}
+\resumeItem{Implemented leader election, log replication, snapshots and client request deduplication for a distributed key-value store. \textbf{Porcupine} verified \textbf{996,744 operations} across \textbf{500 seeded fault runs} with network partitions, crashes and dropped messages.}
+\resumeItem{Raised median throughput from 946 to \textbf{12,138 operations/s} with batching, group commit and optimized reads. Five processes on one VM served 64 clients at \textbf{11.3 ms p99 latency}.}
 \resumeItemListEnd
 \resumeProjectHeading{\textbf{TinyInfer} \,$|$\, \emph{LLM Inference Engine $\cdot$ Python, PyTorch, FastAPI}}{\lnk{https://github.com/shreyans-chowdry/tinyinfer}{GitHub}}
 \resumeItemListStart
-\resumeItem{Built a TinyLlama inference server with paged KV caching, continuous batching and token streaming. At 16 concurrent requests on a Tesla T4, it generated 455 tokens/s versus 222 for Hugging Face static batching.}
-\resumeItem{Reduced weight storage by 47\% by quantizing all linear layers to INT8. The INT8 model generated 176 tokens/s at 16 concurrent requests, exposing a throughput trade-off.}
+\resumeItem{Built a TinyLlama inference server with \textbf{paged KV caching}, \textbf{continuous batching} and token streaming. At 16 concurrent requests on a Tesla T4, it generated \textbf{455 tokens/s} versus 222 for Hugging Face static batching.}
+\resumeItem{Reduced weight storage by \textbf{47\%} by quantizing all linear layers to INT8. The INT8 model generated 176 tokens/s at 16 concurrent requests, exposing a throughput trade-off.}
 \resumeItemListEnd
-\resumeProjectHeading{\textbf{PGARA} \,$|$\, \emph{Profile-Guided Optimising Compiler (team of 5) $\cdot$ Python, JavaScript}}{\lnk{https://github.com/shreyans-chowdry/pgara}{GitHub}}
+\resumeProjectHeading{\textbf{PGARA} \,$|$\, \emph{MiniC Compiler (team of 5) $\cdot$ Python, JavaScript}}{\lnk{https://github.com/shreyans-chowdry/pgara}{GitHub}}
 \resumeItemListStart
 \resumeItem{Built the lexer, parser, abstract syntax tree and intermediate code generator for a MiniC compiler in a five-person team. Developed the web interface for inspecting each compiler stage.}
-\resumeItem{Computed block frequencies and transition matrices for register allocation. With four registers, the team’s allocator used 21.8\% fewer simulated cycles than linear scan by geometric mean across 17 programs.}
+\resumeItem{Computed \textbf{block frequencies} and transition matrices for register allocation. With four registers, the allocator used \textbf{21.8\% fewer simulated cycles} than linear scan by geometric mean across 17 programs.}
+\resumeItemListEnd
+\resumeProjectHeading{\textbf{ChronoDB} \,$|$\, \emph{Version-Controlled Database Engine $\cdot$ Python, FastAPI, Next.js, TypeScript}}{\lnk{https://github.com/shreyans-chowdry/chronodb}{GitHub}}
+\resumeItemListStart
+\resumeItem{Implemented versioned rows, copy-on-write branches and conflict-aware \textbf{three-way merge} in a relational database with time-travel queries.}
+\resumeItem{Verified index lookups, write-ahead log recovery and version history in \textbf{167 engine and API tests}.}
+\resumeItemListEnd
+\resumeProjectHeading{\textbf{Tailroom} \,$|$\, \emph{Portfolio Risk Lab $\cdot$ Python, NumPy, JavaScript}}{\lnk{https://github.com/shreyans-chowdry/tailroom}{GitHub}}
+\resumeItemListStart
+\resumeItem{Backtested three one-day risk models on \textbf{9,067 trading days} across ten US industries. Built an interactive report to trace portfolio losses to individual sectors during market shocks.}
+\resumeItem{Filtered historical simulation cut 99th-percentile quantile loss by \textbf{19.5\%} versus plain historical simulation. A \textbf{paired block bootstrap} supported the improvement, but an independence test found that the 80 breaches clustered in time (p = 0.006).}
 \resumeItemListEnd
 \resumeSubHeadingListEnd
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
 \small{\item{
-\textbf{Languages}{: Python, Go, C++, C, Java, TypeScript, JavaScript, SQL} \\ \textbf{Distributed Systems}{: Raft Consensus, gRPC, Protocol Buffers, Fault Injection, Linearizability Testing} \\ \textbf{Systems \& Compilers}{: Storage Engines, Write-Ahead Logging, B+ Trees, SSA Form, Register Allocation} \\ \textbf{ML / ML Systems}{: PyTorch, scikit-learn, LightGBM, ONNX Runtime, MLflow, KV Caching, RAG, LangGraph} \\ \textbf{Data \& Backend}{: Kafka, Redis, PostgreSQL, pgvector, FastAPI, REST, WebSockets} \\ \textbf{Tools}{: Git, Docker, GitHub Actions, Linux, Vercel, React, Next.js}
+\textbf{Languages}{: Go, Python, C++, C, SQL, TypeScript, JavaScript} \\ \textbf{Distributed Systems}{: Raft, gRPC, Protocol Buffers, fault injection, linearizability testing} \\ \textbf{Systems and Compilers}{: Write-ahead logging, B+ trees, SSA, register allocation} \\ \textbf{Machine Learning}{: PyTorch, scikit-learn, LightGBM, ONNX Runtime, MLflow} \\ \textbf{Data and Backend}{: FastAPI, Redis, PostgreSQL, Kafka, REST APIs} \\ \textbf{Tools}{: Git, Docker, GitHub Actions, Linux, pytest}
 }}
 \end{itemize}
 \section{Relevant Coursework}
