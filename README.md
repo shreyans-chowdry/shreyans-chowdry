@@ -22,8 +22,8 @@ I built the MiniC frontend, generated intermediate code and developed the web in
 
 Can a model predict the frequency of large losses yet miss clusters of bad days? I compared three models over 9,067 trading days and built an interactive report that decomposes losses by industry. [Report preview](https://github.com/shreyans-chowdry/tailroom/blob/main/preview.png)
 
-## In progress
+## Streaming and applied ML
 
-[StreamGuard](https://github.com/shreyans-chowdry/streamguard) compares fraud classifiers on a chronological split. The current version includes ONNX export and transaction replay. The next step is to verify online features against offline calculations.
+[StreamGuard](https://github.com/shreyans-chowdry/streamguard) compares fraud classifiers on a chronological split. I replayed 284,807 transactions through Redpanda, restarted the scorer from Redis and checked both ONNX models against offline predictions. Every classification matched. On the chronological test set, both models caught 39 of 52 frauds, with 10 and 5 false alarms respectively.
 
 Other projects include [ChronoDB](https://github.com/shreyans-chowdry/chronodb), [QueueForge](https://github.com/shreyans-chowdry/queueforge) and [CodeAtlas](https://github.com/shreyans-chowdry/codeatlas).
