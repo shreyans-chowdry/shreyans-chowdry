@@ -313,7 +313,7 @@
       "resume": {
         "include": false,
         "bullets": [
-          "Compared fraud classifiers on a chronological holdout of 42,721 transactions. LightGBM identified 39 of 52 frauds with 10 false alarms and improved PR-AUC from 0.660 for logistic regression to 0.752.",
+          "Compared fraud classifiers on a chronological holdout of 42,721 transactions. LightGBM identified 39 of 52 frauds with 10 false alarms and improved PR-AUC from 0.659 for logistic regression to 0.752.",
           "Verified all 284,807 streamed decisions per model against offline scoring after restarting the scorer from a Redis checkpoint. Monitored input drift and compared two ONNX models in shadow mode."
         ]
       }
